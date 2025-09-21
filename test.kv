@@ -1,0 +1,31 @@
+<DetailScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        MDTopAppBar:
+            title: 'Biểu đồ tài chính'
+            elevation: 2
+        BoxLayout:
+            orientation: 'horizontal'
+            size_hint_y: None
+            height: "80dp"
+            padding: "20dp"
+            spacing: "20dp"
+            MDTextField:
+                id: ticker_input
+                mode: 'rectangle'
+                hint_text: "Nhập mã (vd: GC=F,...)"
+                size_hint_x: .6
+            MDRaisedButton:
+                id: period_btn
+                text: '1mo'
+                size_hint_x: .2
+                on_release: root.open_menu()
+            MDRaisedButton:
+                text: "Load"
+                size_hint_x: .2
+                on_release: root.load_chart()
+        MDLabel:
+            id:desc_label
+            size_hint_y: .05
+        BoxLayout:
+            id:chart_box
